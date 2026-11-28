@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+*.local
+.DS_Store
+
+# Performance traces: large and machine-specific.
+traces/
