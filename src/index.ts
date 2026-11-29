@@ -1,14 +1,11 @@
-export { createLoop } from './core/loop.js';
-export type { Loop, TickCallback } from './core/loop.js';
-
-export { createEventBus } from './core/events.js';
-export type { EventBus, EventHandler } from './core/events.js';
-
-export { createChaseCamera } from './core/camera.js';
-export type { ChaseCamera, CameraOutput } from './core/camera.js';
-
-export { initWebGPU } from './webgpu/device.js';
-export type { GPU } from './webgpu/device.js';
-
-export { createRenderer } from './webgpu/renderer.js';
-export type { Renderer, FrameState } from './webgpu/renderer.js';
+// ygg-engine: everything at the root, or per subsystem via `ygg-engine/<name>`.
+// No module has import-time side effects, so unused subsystems tree-shake out.
+export * from './gpu/index.js';
+export * from './loop/index.js';
+export * from './events/index.js';
+export * from './input/index.js';
+export * from './post/index.js';
+export * from './resolution/index.js';
+export * from './settings/index.js';
+export * from './audio/index.js';
+export * from './headless/index.js';

@@ -1,3 +1,5 @@
+// WebGPU device + canvas context. Rust equivalent: `GpuContext` over `wgpu::Device` / `Surface`.
+
 export interface GPU {
   device: GPUDevice;
   context: GPUCanvasContext;
@@ -29,4 +31,18 @@ export async function initWebGPU(canvas: HTMLCanvasElement): Promise<GPU> {
   context.configure({ device, format, alphaMode: 'opaque' });
 
   return { device, context, format, canvas };
+}
+
+/**
+ * Log device loss and uncaptured validation errors under a `[tag]` prefix.
+ * `onLost` runs after logging (e.g. to show an error screen).
+ */
+export function watchDevice(gpu: GPU, tag: string, onLost?: (info: GPUDeviceLostInfo) => void): void {
+  gpu.device.lost.then((info) => {
+    console.error(`[${tag}] device lost:`, info.reason, info.message);
+    onLost?.(info);
+  });
+  gpu.device.addEventListener('uncapturederror', (e) => {
+    console.error(`[${tag}] gpu error:`, (e as GPUUncapturedErrorEvent).error.message);
+  });
 }
